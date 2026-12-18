@@ -12,3 +12,10 @@ __pycache__/
 venv/
 .venv/
 env/
+
+# Local data / load-test artifacts
+*.log
+benchmark/
+.pytest_cache/
+
+reports/reproduced/

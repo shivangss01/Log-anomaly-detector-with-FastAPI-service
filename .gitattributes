@@ -1,0 +1,6 @@
+# Preserve byte-exact Locust source CSVs in Git and emailed patches.
+reports/independent_load_raw/*.csv -text -diff
+
+# Preserve exact staged evidence CSVs and manifest.
+reports/staged_load_raw/*.csv -text -diff
+reports/staged_load_raw/manifest.json -text -diff

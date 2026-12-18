@@ -19,6 +19,11 @@ from locust import HttpUser, between, constant, task
 # Default: each simulated user waits 1 to 3 seconds between requests (the earlier results).
 # To find the server's real ceiling, set LOCUST_WAIT=0 before running; this removes the wait.
 #   PowerShell:  $env:LOCUST_WAIT="0"
+API_VERSION = os.environ.get("DETECTOR_VERSION", "v1").lower()
+if API_VERSION not in {"v1", "v2"}:
+    raise ValueError("DETECTOR_VERSION must be v1 or v2")
+PREFIX = "/v2" if API_VERSION == "v2" else ""
+
 WAIT_TIME = constant(0) if os.environ.get("LOCUST_WAIT") == "0" else between(1, 3)
 
 
@@ -28,11 +33,11 @@ class AnomalyApiUser(HttpUser):
     @task(3)
     def get_anomalies(self):
         # Most traffic goes to the JSON endpoint
-        self.client.get("/anomalies", name="/anomalies")
+        self.client.get(f"{PREFIX}/anomalies", name=f"{PREFIX}/anomalies")
 
     @task(1)
     def get_chart(self):
-        self.client.get("/chart", name="/chart")
+        self.client.get(f"{PREFIX}/chart", name=f"{PREFIX}/chart")
 
     @task(1)
     def health_check(self):

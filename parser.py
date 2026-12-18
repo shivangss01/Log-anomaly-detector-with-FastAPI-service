@@ -1,7 +1,7 @@
 """
 Parse nginx-style access log lines into structured records.
 
-Expected format (the same one generate_logs.py writes):
+Supports common, combined and combined-plus-quoted-XFF logs. Example:
 192.168.1.10 - - [04/Nov/2026:10:15:32 +0000] "GET /api/users HTTP/1.1" 200 512 "-" "Mozilla/5.0"
 """
 import re
@@ -11,8 +11,8 @@ LOG_PATTERN = re.compile(
     r'^(?P<ip>\S+) \S+ \S+ '
     r'\[(?P<timestamp>[^\]]+)\] '
     r'"(?P<method>\S+) (?P<path>\S+) [^"]*" '
-    r'(?P<status>\d{3}) (?P<size>\d+|-) '
-    r'"[^"]*" "[^"]*"$'
+    r'(?P<status>\d{3}) (?P<size>\d+|-)'
+    r'(?: "[^"]*" "[^"]*")?(?: "[^"]*")*$'
 )
 
 TIMESTAMP_FORMAT = "%d/%b/%Y:%H:%M:%S %z"
@@ -25,9 +25,13 @@ def parse_line(line):
         return None
 
     fields = match.groupdict()
+    try:
+        timestamp = datetime.strptime(fields["timestamp"], TIMESTAMP_FORMAT)
+    except ValueError:
+        return None
     return {
         "ip": fields["ip"],
-        "timestamp": datetime.strptime(fields["timestamp"], TIMESTAMP_FORMAT),
+        "timestamp": timestamp,
         "method": fields["method"],
         "path": fields["path"],
         "status": int(fields["status"]),
@@ -38,7 +42,7 @@ def parse_line(line):
 def parse_file(path):
     """Yield parsed records from a log file, skipping lines that don't match."""
     skipped = 0
-    with open(path) as f:
+    with open(path, encoding="utf-8", errors="replace") as f:
         for line in f:
             record = parse_line(line)
             if record is None:

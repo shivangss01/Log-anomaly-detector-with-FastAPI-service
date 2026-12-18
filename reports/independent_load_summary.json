@@ -1,0 +1,230 @@
+{
+  "method": "Four warmed, 30-second 20-user Windows Locust runs through an SSH tunnel over a mobile hotspot to Azure FastAPI. 5 users/sec spawn. Two paced (1\u20133 s wait) and two no-wait runs.",
+  "environment": {
+    "azure_vm": "Standard_D2as_v4",
+    "region": "India South Central",
+    "vcpu": 2,
+    "memory_gib": 8,
+    "guest_os": "Ubuntu 24.04",
+    "uvicorn_workers": 1,
+    "generator_os": "Windows",
+    "locust": "2.48.0"
+  },
+  "limitations": [
+    "One run per condition; no repeated-trial uncertainty estimate.",
+    "End-to-end measurement includes mobile WAN and one SSH forwarding connection.",
+    "CPU/RAM and network utilization were not recorded during these runs; no isolated bottleneck or server saturation conclusion.",
+    "Warm cached responses; V2 has different and larger payloads."
+  ],
+  "runs": {
+    "v1_paced": {
+      "requests": 260,
+      "failures": 0,
+      "rps": 8.960609470540676,
+      "mean_ms": 158.1674480768225,
+      "p50_ms": 150.0,
+      "p95_ms": 250.0,
+      "p99_ms": 340.0,
+      "max_ms": 346.4003999833949,
+      "mean_response_bytes": 15439.346153846154,
+      "endpoints": {
+        "/": {
+          "requests": 51,
+          "failures": 0,
+          "rps": 1.7576580115291327,
+          "mean_ms": 154.13237843084988,
+          "p50_ms": 150.0,
+          "p95_ms": 210.0,
+          "p99_ms": 297.0,
+          "max_ms": 297.9202999849804,
+          "mean_response_bytes": 93.0
+        },
+        "/anomalies": {
+          "requests": 156,
+          "failures": 0,
+          "rps": 5.376365682324406,
+          "mean_ms": 154.19350961504583,
+          "p50_ms": 150.0,
+          "p95_ms": 230.0,
+          "p99_ms": 338.0,
+          "max_ms": 338.37869999115355,
+          "mean_response_bytes": 1295.0
+        },
+        "/chart": {
+          "requests": 53,
+          "failures": 0,
+          "rps": 1.8265857766871378,
+          "mean_ms": 173.74712641610114,
+          "p50_ms": 160.0,
+          "p95_ms": 300.0,
+          "p99_ms": 346.0,
+          "max_ms": 346.4003999833949,
+          "mean_response_bytes": 71839.0
+        }
+      },
+      "max_simultaneous_users": 20,
+      "first_history_timestamp_utc": "2026-12-18T09:59:47+00:00",
+      "failure_log_entries": 0,
+      "exception_log_entries": 0
+    },
+    "v2_paced": {
+      "requests": 274,
+      "failures": 0,
+      "rps": 9.241944606247555,
+      "mean_ms": 160.135759489061,
+      "p50_ms": 150.0,
+      "p95_ms": 260.0,
+      "p99_ms": 360.0,
+      "max_ms": 370.7052000099793,
+      "mean_response_bytes": 24332.901459854016,
+      "endpoints": {
+        "/": {
+          "requests": 59,
+          "failures": 0,
+          "rps": 1.990053765578853,
+          "mean_ms": 158.35195423747112,
+          "p50_ms": 160.0,
+          "p95_ms": 260.0,
+          "p99_ms": 290.0,
+          "max_ms": 293.30009999102913,
+          "mean_response_bytes": 93.0
+        },
+        "/v2/anomalies": {
+          "requests": 149,
+          "failures": 0,
+          "rps": 5.025729001207612,
+          "mean_ms": 160.71344026787855,
+          "p50_ms": 150.0,
+          "p95_ms": 230.0,
+          "p99_ms": 370.0,
+          "max_ms": 370.7052000099793,
+          "mean_response_bytes": 8946.0
+        },
+        "/v2/chart": {
+          "requests": 66,
+          "failures": 0,
+          "rps": 2.22616183946109,
+          "mean_ms": 160.42621515269715,
+          "p50_ms": 150.0,
+          "p95_ms": 300.0,
+          "p99_ms": 360.0,
+          "max_ms": 361.6817000147421,
+          "mean_response_bytes": 80739.0
+        }
+      },
+      "max_simultaneous_users": 20,
+      "first_history_timestamp_utc": "2026-12-18T10:00:30+00:00",
+      "failure_log_entries": 0,
+      "exception_log_entries": 0
+    },
+    "v1_no_wait": {
+      "requests": 2155,
+      "failures": 0,
+      "rps": 72.69725698449541,
+      "mean_ms": 258.1336506725864,
+      "p50_ms": 220.0,
+      "p95_ms": 570.0,
+      "p99_ms": 780.0,
+      "max_ms": 960.0337000156287,
+      "mean_response_bytes": 15411.50951276102,
+      "endpoints": {
+        "/": {
+          "requests": 397,
+          "failures": 0,
+          "rps": 13.392487713617019,
+          "mean_ms": 237.0888317385495,
+          "p50_ms": 180.0,
+          "p95_ms": 590.0,
+          "p99_ms": 780.0,
+          "max_ms": 839.990599983139,
+          "mean_response_bytes": 93.0
+        },
+        "/anomalies": {
+          "requests": 1320,
+          "failures": 0,
+          "rps": 44.52917829212711,
+          "mean_ms": 238.2313375755268,
+          "p50_ms": 210.0,
+          "p95_ms": 500.0,
+          "p99_ms": 690.0,
+          "max_ms": 837.8349999838974,
+          "mean_response_bytes": 1295.0
+        },
+        "/chart": {
+          "requests": 438,
+          "failures": 0,
+          "rps": 14.77559097875127,
+          "mean_ms": 337.18809451946146,
+          "p50_ms": 300.0,
+          "p95_ms": 670.0,
+          "p99_ms": 830.0,
+          "max_ms": 960.0337000156287,
+          "mean_response_bytes": 71839.0
+        }
+      },
+      "max_simultaneous_users": 20,
+      "first_history_timestamp_utc": "2026-12-18T10:08:48+00:00",
+      "failure_log_entries": 0,
+      "exception_log_entries": 0
+    },
+    "v2_no_wait": {
+      "requests": 1877,
+      "failures": 0,
+      "rps": 63.41461413223744,
+      "mean_ms": 296.3715302077382,
+      "p50_ms": 280.0,
+      "p95_ms": 560.0,
+      "p99_ms": 770.0,
+      "max_ms": 1023.344499990344,
+      "mean_response_bytes": 22319.611614278103,
+      "endpoints": {
+        "/": {
+          "requests": 384,
+          "failures": 0,
+          "rps": 12.973474601374095,
+          "mean_ms": 265.85835442741273,
+          "p50_ms": 250.0,
+          "p95_ms": 530.0,
+          "p99_ms": 760.0,
+          "max_ms": 908.8000000047032,
+          "mean_response_bytes": 93.0
+        },
+        "/v2/anomalies": {
+          "requests": 1096,
+          "failures": 0,
+          "rps": 37.02845875808856,
+          "mean_ms": 297.69836824806237,
+          "p50_ms": 280.0,
+          "p95_ms": 560.0,
+          "p99_ms": 760.0,
+          "max_ms": 1023.344499990344,
+          "mean_response_bytes": 8946.0
+        },
+        "/v2/chart": {
+          "requests": 397,
+          "failures": 0,
+          "rps": 13.412680772774781,
+          "mean_ms": 322.2225251887199,
+          "p50_ms": 290.0,
+          "p95_ms": 650.0,
+          "p99_ms": 850.0,
+          "max_ms": 1021.5706000162754,
+          "mean_response_bytes": 80739.0
+        }
+      },
+      "max_simultaneous_users": 20,
+      "first_history_timestamp_utc": "2026-12-18T10:12:00+00:00",
+      "failure_log_entries": 0,
+      "exception_log_entries": 0
+    }
+  },
+  "total_requests": 4566,
+  "total_failures": 0,
+  "no_wait_comparison": {
+    "rps_change_percent": -12.768903858694058,
+    "mean_latency_change_percent": 14.81320991491042,
+    "p95_change_percent": -1.7543859649122862,
+    "json_size_ratio": 6.908108108108108,
+    "mean_payload_change_percent": 44.82430546986358
+  }
+}

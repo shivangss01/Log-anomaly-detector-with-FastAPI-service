@@ -1,0 +1,153 @@
+{
+  "method": "Time-ordered independent reference, same test minutes for V1 and V2. Original V1 result separately reproduced.",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8"
+  },
+  "legacy_synthetic": {
+    "reference_minutes": 240,
+    "reference_end": "2026-11-03T13:59:00+00:00",
+    "evaluation_start": "2026-11-04T10:00:00+00:00",
+    "evaluation_end": "2026-11-04T13:59:00+00:00",
+    "v1_chronological": {
+      "minutes": 240,
+      "tp": 8,
+      "fp": 8,
+      "fn": 0,
+      "tn": 224,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666
+    },
+    "v2_chronological": {
+      "minutes": 240,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "tn": 232,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "v1_night": {
+      "minutes": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "v2_night": {
+      "minutes": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "v2_endpoint_alerts": 35,
+    "v2_low_traffic_rows": 643,
+    "v2_insufficient_history_rows": 0,
+    "v2_hourly_baseline_rows": 1680,
+    "v1_original_fit_on_evaluation": {
+      "minutes": 240,
+      "tp": 8,
+      "fp": 4,
+      "fn": 0,
+      "tn": 228,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8
+    }
+  },
+  "day_night_synthetic": {
+    "reference_minutes": 4320,
+    "reference_end": "2026-10-03T23:59:00+00:00",
+    "evaluation_start": "2026-10-04T00:00:00+00:00",
+    "evaluation_end": "2026-10-04T23:59:00+00:00",
+    "v1_chronological": {
+      "minutes": 1440,
+      "tp": 8,
+      "fp": 63,
+      "fn": 0,
+      "tn": 1369,
+      "precision": 0.11267605633802817,
+      "recall": 1.0,
+      "f1": 0.20253164556962025
+    },
+    "v2_chronological": {
+      "minutes": 1440,
+      "tp": 8,
+      "fp": 3,
+      "fn": 0,
+      "tn": 1429,
+      "precision": 0.7272727272727273,
+      "recall": 1.0,
+      "f1": 0.8421052631578947
+    },
+    "v1_night": {
+      "minutes": 480,
+      "tp": 4,
+      "fp": 27,
+      "fn": 0,
+      "tn": 449,
+      "precision": 0.12903225806451613,
+      "recall": 1.0,
+      "f1": 0.22857142857142856
+    },
+    "v2_night": {
+      "minutes": 480,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 476,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "v2_endpoint_alerts": 19,
+    "v2_low_traffic_rows": 1505,
+    "v2_insufficient_history_rows": 0,
+    "v2_hourly_baseline_rows": 10077
+  },
+  "real_logs_unlabelled": {
+    "reference": {
+      "input_lines": 9104,
+      "parsed_requests": 9034,
+      "skipped_lines": 70,
+      "observed_minutes": 4464,
+      "start_utc": "2025-12-30T15:04:00+00:00",
+      "end_utc": "2026-01-05T14:58:00+00:00"
+    },
+    "evaluation": {
+      "input_lines": 4185,
+      "parsed_requests": 4162,
+      "skipped_lines": 23,
+      "observed_minutes": 1237,
+      "start_utc": "2026-01-05T15:00:00+00:00",
+      "end_utc": "2026-01-07T14:59:00+00:00"
+    },
+    "timezone": "Asia/Tokyo",
+    "v1_alert_minutes": 74,
+    "v2_alert_minutes": 1,
+    "v2_alert_rows": 2,
+    "v2_decisions": {
+      "low_traffic": 2582,
+      "normal_or_weak_evidence": 84,
+      "insufficient_history": 2,
+      "error_spike": 2
+    },
+    "v2_baseline_sources": {
+      "endpoint_hour": 2665,
+      "endpoint_pooled": 3,
+      "insufficient_history": 2
+    },
+    "limitation": "Unlabelled real traffic: alert counts are not false-positive or accuracy measurements."
+  }
+}

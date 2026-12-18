@@ -1,0 +1,75 @@
+{
+  "capturedOn": "2026-12-18",
+  "source": "Azure resource group ARM export and Azure portal disk overview; identifiers and keys intentionally omitted",
+  "vm": {
+    "region": "indiasouthcentral",
+    "size": "Standard_D2as_v4",
+    "vcpus": 2,
+    "memoryGiB": 8,
+    "generation": "V2",
+    "image": {
+      "publisher": "canonical",
+      "offer": "ubuntu-24_04-lts",
+      "sku": "server",
+      "versionSelector": "latest"
+    },
+    "securityType": "Standard",
+    "sshPasswordAuthentication": false,
+    "osDisk": {
+      "sizeGiB": 30,
+      "storageType": "Standard SSD LRS",
+      "caching": "ReadWrite",
+      "deleteOption": "Delete"
+    },
+    "dataDisks": 0,
+    "bootDiagnostics": true,
+    "patchMode": "ImageDefault",
+    "observedPowerState": "Stopped (deallocated)"
+  },
+  "network": {
+    "vnetCidr": "172.16.0.0/16",
+    "subnetCidr": "172.16.0.0/24",
+    "publicIp": {
+      "sku": "Standard",
+      "tier": "Regional",
+      "allocation": "Static",
+      "version": "IPv4"
+    },
+    "nic": {
+      "privateAllocation": "Dynamic",
+      "acceleratedNetworking": true,
+      "ipForwarding": false,
+      "nsgAttached": true
+    },
+    "observedInboundRules": [
+      {
+        "name": "Allow-SSH-MyIP",
+        "destinationPort": 22,
+        "source": "restricted user IP (redacted)",
+        "priority": 1000
+      },
+      {
+        "name": "Allow-FastAPI-MyIP",
+        "destinationPort": 8080,
+        "source": "restricted user IP (redacted)",
+        "priority": 1010
+      }
+    ]
+  },
+  "resourceGroupInventory": [
+    "Virtual machine",
+    "Managed OS disk",
+    "Standard public IPv4",
+    "Network security group",
+    "Network interface",
+    "SSH public key resource",
+    "Virtual network (with subnet)"
+  ],
+  "restoreDifferences": [
+    "New IP and host identity",
+    "No public HTTP rule; SSH local forwarding only",
+    "Fresh OS from image, not an original disk clone",
+    "Fresh SSH public key input",
+    "NIC name may differ"
+  ]
+}
